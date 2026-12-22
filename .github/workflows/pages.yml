@@ -16,8 +16,13 @@ concurrency:
 
 jobs:
   verify:
+    name: Verify ${{ matrix.browser }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,20 +34,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - name: Provide an audio output for headless browsers
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Provide a virtual audio output for headless Firefox
+        if: matrix.browser == 'firefox'
         run: |
           sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=ghostbeat rate=48000 channels=2
           pactl set-default-sink ghostbeat
           pactl list short sinks
-      - name: Check Firefox with Web Audio
-        run: npm run test:e2e -- --project=firefox
-      - name: Check Chromium and WebKit
-        run: npm run test:e2e -- --project=chromium --project=webkit
+      - name: Test the production build
+        run: npm run test:e2e -- --project=${{ matrix.browser }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: matrix.browser == 'chromium' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
   publish:
