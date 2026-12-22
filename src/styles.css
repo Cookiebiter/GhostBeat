@@ -1,8 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./ui/home.css";
 @import "./ui/dialog.css";
 @import "./ui/play.css";
 @import "./ui/results.css";
+@source "./";
 
 :root {
   font-family: "Space Grotesk Variable", system-ui, sans-serif;

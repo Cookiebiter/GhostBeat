@@ -7,6 +7,15 @@ test.beforeEach(async ({ page }) => {
     'This engine does not expose Web Audio. The visual fallback is tested in a separate suite.')
 })
 
+test.afterEach(async ({ page }, result) => {
+  if (result.status !== 'failed' || page.isClosed()) return
+  console.log('Native audio diagnostics', await page.evaluate(() => ({
+    screen: document.body.innerText, state: window.capture?.clock?.state,
+    time: window.capture?.clock?.currentTime, scheduled: window.capture?.clicks,
+    phases: window.capture?.transitions,
+  })))
+})
+
 test('native audio schedules eight evenly spaced clicks and a distinct return during a complete round', async ({ page }) => {
   await listen(page)
   await page.goto('./')

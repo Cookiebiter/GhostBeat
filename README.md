@@ -95,6 +95,8 @@ npm run test:e2e
 
 On Linux, use `npx playwright install --with-deps chromium firefox webkit` if browser libraries are missing. For a quicker run, use `npm run test:e2e -- --project=chromium`.
 
+Headless Linux machines need an audio output for Firefox to start its native audio clock. The Pages workflow creates a virtual PulseAudio output for the test run.
+
 - [Rules and session tests](tests) exercise score boundaries, tempo drift, calibration, interruption cleanup and record separation. The [timing engine](src/game) has no React dependency.
 - [Browser tests](e2e) exercise the production build under `/GhostBeat/`, including touch, silence, settings, chart navigation, accessibility and offline export. They use a controlled clock for exact scoring cases and native Web Audio for real-time rounds and interruption checks. The two native audio cases skip on engines without that API.
 - For a hardware check, try a phone speaker and headphones, recalibrate after changing devices, switch apps mid-round, and verify that the return click and ghost line up. Emulation cannot establish physical output latency.
