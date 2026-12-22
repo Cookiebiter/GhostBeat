@@ -1,0 +1,142 @@
+.results { position: relative; padding: 0 20px 36px; min-height: 100dvh; }
+.results .topbar { position: relative; inset: auto; padding: var(--navtop) max(0px,calc(var(--inset) - 20px)) 0; }
+.report { width: min(100%, 830px); margin: -27px auto 0; }
+.report-title { text-align: center; margin: 0 auto 22px; }
+.report-title h1 { font-size: clamp(28px, 4.5svh, 42px); letter-spacing: -.055em; font-weight: 700; outline: none; line-height: 1.2; }
+.report-title p { color: var(--sub); font-size: 15px; margin-top: 6px; font-weight: 480; }
+.card {
+  padding: 22px 28px; border: 1px solid var(--border); border-radius: 22px; background: #14131ef0;
+  box-shadow: 0 14px 46px -12px #0004;
+}
+.card + .card { margin-top: 14px; }
+.summary-line { display: flex; gap: 18px; justify-content: space-between; align-items: center; }
+.score-block { display: flex; align-items: center; gap: 20px; }
+.rank {
+  position: relative; display: grid; place-items: center; width: 86px; height: 86px; font-size: 39px;
+  line-height: 1; letter-spacing: -.06em; color: var(--text);
+  border-radius: 50%; background: var(--spot); box-shadow: 0 0 25px var(--spot);
+}
+.rank::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary), var(--ice));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px), #000 calc(100% - 1px), transparent 100%);
+}
+.score-block strong { font-size: 45px; line-height: 1.1; letter-spacing: -.065em; }
+.score-block small { margin-top: 4px; }
+.score-stats, .measurements { display: flex; gap: 30px; align-items: center; }
+.score-stats b, .measurements b { font-size: 18px; font-weight: 650; letter-spacing: -.025em; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.score-stats b span { font-size: 13px; font-weight: 500; color: var(--sub); }
+.score-stats .best { color: var(--gold); }
+.grades {
+  display: grid; grid-template-columns: repeat(5, 1fr); margin: 20px -12px -2px;
+  padding-top: 16px; border-top: 1px solid var(--border);
+}
+.Perfect { --grade: #48e8f2; }
+.Great { --grade: #c394ff; }
+.Good { --grade: #86e2a4; }
+.Bad { --grade: #ffce6c; }
+.Miss { --grade: #ff8baa; }
+.grades > div { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.grades > div + div { border-left: 1px solid var(--border); }
+.grades span { color: var(--grade); font-size: 14px; font-weight: 600; }
+.grades b { font-size: 18px; }
+.takeaway {
+  display: flex; gap: 12px; color: var(--text); align-items: center; line-height: 1.45;
+  font-size: 17px; font-weight: 570; letter-spacing: -.015em;
+}
+.takeaway svg, .rewards svg { width: 19px; height: 19px; flex: none; color: var(--light); }
+.measurements { margin: 20px 0 16px; padding-bottom: 17px; border-bottom: 1px solid var(--border); justify-content: space-between; }
+.measurements b { font-size: 17px; }
+.plot-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 3px; }
+.plot-top h3 { font-weight: 650; font-size: 16px; }
+.plot-top span { font-size: 14px; }
+.reading { color: var(--grade); font-weight: 550; }
+.plot-body { display: flex; align-items: stretch; gap: 14px; --chart: clamp(114px, 15.5svh, 168px); }
+.plot { position: relative; display: flex; margin: 14px 0 33px; height: var(--chart); width: 100%; }
+.plot > svg { width: 100%; height: 100%; overflow: visible; position: absolute; inset: 0; pointer-events: none; }
+.gridline { stroke: var(--border); stroke-width: 1; }
+.zero { stroke: var(--soft); stroke-width: 1; stroke-dasharray: 4 4; }
+.trace { stroke: var(--light); stroke-width: 2; opacity: .72; }
+.axis { width: 42px; flex: none; height: var(--chart); position: relative; margin-top: 14px; }
+.axis > span { display: block; position: absolute; text-align: right; right: 0; color: var(--sub); font-size: 12px; line-height: 1.35; }
+.axis span:first-child { top: -8px; }
+.axis span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.axis span:last-child { bottom: -8px; }
+.axis small { color: var(--soft); font-size: 12px; }
+.scroller { overflow-x: auto; overflow-y: hidden; flex: 1; min-width: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.sample { flex: 1; position: relative; cursor: crosshair; font-weight: 500; font-size: 13px; color: var(--sub); border-radius: 8px; }
+.sample[aria-pressed=true] { background: #ffffff08; color: var(--text); }
+.sample:focus-visible { outline: 2px solid var(--ice); outline-offset: -1px; }
+.point {
+  position: absolute; width: 10px; height: 10px; background: var(--grade); border-radius: 50%; left: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--panel), 0 0 8px color-mix(in srgb, var(--grade) 30%, transparent);
+}
+.sample[aria-pressed=true] .point { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--grade); }
+.beat-num { position: absolute; left: 50%; bottom: -27px; transform: translateX(-50%); }
+.miss-mark {
+  display: flex; flex-direction: column; align-items: center; color: var(--grade); font-size: 11px;
+  position: absolute; bottom: 6px; width: 100%; left: 0;
+}
+.app .chart select { height: 38px; font-size: 14px; margin-bottom: 12px; }
+.rewards { display: flex; justify-content: center; gap: 7px; margin: 14px 0 0; color: var(--light); font-size: 14px; font-weight: 550; }
+.result-actions { display: grid; grid-template-columns: .8fr 1.1fr 1.6fr; gap: 12px; margin-top: 18px; }
+.result-actions button { min-height: 56px; }
+.result-actions .primary { font-size: 19px; }
+.share { text-align: center; margin-top: 9px; }
+.share .text-btn { font-size: 14px; color: var(--sub); }
+.share textarea { padding: 10px; width: 100%; max-width: 520px; font-size: 14px; background: var(--panel); }
+@media (max-width: 900px) {
+  .report { margin-top: 12px; }
+  .score-stats { gap: 20px; }
+  .score-block { gap: 12px; }
+  .rank { width: 74px; height: 74px; font-size: 34px; }
+  .score-block strong { font-size: 37px; }
+  .score-stats b span { display: none; }
+}
+@media (max-width: 720px) {
+  .results { padding: 0 14px 20px; }
+  .report-title { margin-bottom: 16px; }
+  .report-title h1 { font-size: 30px; }
+  .report-title p { font-size: 13px; }
+  .summary-line { flex-direction: column; gap: 13px; }
+  .score-block { gap: 16px; }
+  .score-block strong { font-size: 38px; }
+  .score-block small { margin: 0; }
+  .card { padding: 16px; border-radius: 18px; }
+  .card + .card { margin-top: 11px; }
+  .card small { font-size: 13px; }
+  .score-stats { width: 100%; justify-content: space-around; gap: 7px; text-align: center; }
+  .score-stats b { justify-content: center; font-size: 16px; }
+  .score-stats b span { display: inline; }
+  .grades { margin: 13px -9px -3px; padding-top: 11px; }
+  .grades > div { flex-direction: column; gap: 1px; }
+  .grades b { font-size: 16px; }
+  .grades span { font-size: 13px; }
+  .measurements { display: grid; grid-template-columns: 1fr 1.15fr; gap: 9px; margin: 14px 0 12px; padding-bottom: 13px; }
+  .measurements b { font-size: 16px; margin-top: 0; }
+  .takeaway { gap: 9px; font-size: 15px; align-items: start; }
+  .takeaway svg { width: 17px; margin-top: 1px; }
+  .plot-top span { font-size: 12px; }
+  .plot-top h3 { font-size: 14px; }
+  .plot-body { gap: 8px; --chart: 108px; }
+  .axis { width: 32px; }
+  .axis small, .axis > span { font-size: 11px; }
+  .result-actions { grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 12px; }
+  .result-actions button { min-height: 46px; font-size: 14px; padding: 9px; gap: 6px; }
+  .result-actions .primary { grid-row: 1; grid-column: span 2; min-height: 54px; }
+  .rewards { font-size: 13px; }
+}
+@media (max-width: 500px) {
+  .score-stats b span { display: none; }
+  .score-stats .best svg { display: none; }
+  .plot-top { align-items: start; }
+  .plot-top .reading { display: block; }
+}
+@media (max-width: 375px) {
+  .card { padding: 13px; }
+  .grades span { font-size: 12px; }
+  .score-stats b { font-size: 15px; }
+  .score-stats small { font-size: 12px; }
+  .result-actions button { font-size: 13px; }
+  .share .text-btn { padding: 0 4px; }
+  .plot-top .reading { width: 100%; }
+}

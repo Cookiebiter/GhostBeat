@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <title>GhostBeat headphone ghost</title>
+  <defs>
+    <radialGradient id="coat" cx=".38" cy=".23" r=".8">
+      <stop stop-color="#fff"/><stop offset=".44" stop-color="#f8f7ff"/>
+      <stop offset=".74" stop-color="#e2ddff"/><stop offset=".9" stop-color="#c0aaff"/>
+      <stop offset="1" stop-color="#9875f9"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="32" y1="166" x2="193" y2="135" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c890ff"/><stop offset=".44" stop-color="#fcfaff"/>
+      <stop offset="1" stop-color="#76f7ff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="32" y1="79" x2="178" y2="45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6e34df"/><stop offset=".28" stop-color="#ae77ff"/>
+      <stop offset=".65" stop-color="#bf93ff"/><stop offset="1" stop-color="#6446dd"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="0" x2="1" y1=".1" y2="1">
+      <stop stop-color="#ce93ff"/><stop offset=".33" stop-color="#a35aff"/>
+      <stop offset=".72" stop-color="#7339e9"/><stop offset="1" stop-color="#4a28b8"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#633bac"/><stop offset=".48" stop-color="#352160"/>
+      <stop offset="1" stop-color="#160e39"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#100c2a"/><stop offset="1" stop-color="#281856"/>
+    </linearGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#fd89c9" stop-opacity=".86"/><stop offset="1" stop-color="#ff83d1" stop-opacity="0"/>
+    </radialGradient>
+    <path id="body" d="M42 103C43 62 68 36 108 36c41 0 68 29 69 69 1 31-5 47 7 73 4 9-1 15-11 14-16-1-18-12-30-10-11 2-11 18-27 18-14 1-18-17-30-15-10 2-16 16-31 11-11-4-5-18-12-24-7-6-16-1-21-8-6-10 19-17 20-61Z"/>
+  </defs>
+  <g transform="rotate(-8 110 110)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 108C28 54 62 19 108 19s80 33 80 87" stroke="#261351" stroke-width="18"/>
+    <path d="M31 103C29 53 62 16 108 16s80 36 80 86" stroke="url(#band)" stroke-width="12"/>
+    <path d="M32 85C38 42 68 12 109 12c32 0 59 18 72 46" stroke="#e4c9ff" stroke-width="2.8"/>
+    <path d="M172 42c9 12 16 26 17 46" stroke="#67eeff" stroke-width="3"/>
+    <use href="#body" fill="#4425a3" stroke="#482699" stroke-width="4" transform="translate(0 3)"/>
+    <use href="#body" fill="url(#coat)" stroke="url(#edge)" stroke-width="3.5"/>
+    <path d="M47 123c1-48 17-72 62-83-39 0-64 29-64 66Z" fill="#fff"/>
+    <path d="M174 108c0 32-5 42 7 72 4 10-4 11-14 7-11-4-11-11-23-9-15 2-16 19-28 19-11 1-16-18-31-15-12 2-15 13-27 11-10-1-7-15-11-20 14 14 28-19 47-7 16 11 25 7 35-2 15-14 29-1 36-6-3-19 1-31 9-50" fill="#a890ff" opacity=".31"/>
+    <path d="M173 112c0 26-6 46 7 68" stroke="#b8fbff" stroke-width="4"/>
+    <g transform="translate(0 2)">
+      <ellipse cx="73" cy="123" rx="18" ry="10" fill="url(#blush)"/>
+      <ellipse cx="150" cy="123" rx="18" ry="10" fill="url(#blush)"/>
+      <ellipse cx="73" cy="123" rx="8" ry="3.6" fill="#f8a4d9"/>
+      <ellipse cx="150" cy="123" rx="8" ry="3.6" fill="#f8a4d9"/>
+      <g fill="url(#eye)">
+        <ellipse cx="84" cy="104" rx="8.7" ry="14.5"/>
+        <ellipse cx="139" cy="104" rx="8.7" ry="14.5"/>
+      </g>
+      <circle cx="81" cy="98" r="2.9" fill="#fff"/>
+      <circle cx="136" cy="98" r="2.9" fill="#fff"/>
+      <path d="M103 119q8 12 17 0" stroke="#251447" stroke-width="5"/>
+    </g>
+    <g transform="rotate(7 36 101)">
+      <rect x="28" y="74" width="27" height="60" rx="13.5" fill="url(#ear)" stroke="#261947" stroke-width="3"/>
+      <rect x="14" y="79" width="27" height="48" rx="13" fill="url(#pad)" stroke="#5427b5" stroke-width="3"/>
+      <path d="M18 96c0-10 6-14 12-14" stroke="#e7c2ff" stroke-width="3.5"/>
+      <path d="M22 101v11" stroke="#72efff" stroke-width="4"/>
+      <path d="M46 82v37" stroke="#9676d7" stroke-width="2.3" opacity=".6"/>
+    </g>
+    <g transform="rotate(-7 184 101)">
+      <rect x="163" y="74" width="27" height="60" rx="13.5" fill="url(#ear)" stroke="#261947" stroke-width="3"/>
+      <rect x="178" y="79" width="27" height="48" rx="13" fill="url(#pad)" stroke="#5122bc" stroke-width="3"/>
+      <path d="M183 92q0-8 8-9" stroke="#ebc5ff" stroke-width="3.5"/>
+      <path d="M201 86c5 5 5 12 4 27" stroke="#93f7ff" stroke-width="3"/>
+      <path d="M196 99v12" stroke="#7dfcff" stroke-width="4"/>
+      <path d="M169 83v35" stroke="#9572d9" stroke-width="2.5" opacity=".7"/>
+    </g>
+  </g>
+</svg>

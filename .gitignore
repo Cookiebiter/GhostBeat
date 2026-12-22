@@ -1,0 +1,14 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+playwright/.cache/
+coverage/
+*.local
+.env*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tsbuildinfo
